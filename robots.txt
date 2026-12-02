@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://deadlinkhunter.github.io/sitemap.xml
