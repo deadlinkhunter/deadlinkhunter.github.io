@@ -1,0 +1,25 @@
+name: Notify IndexNow
+on:
+  workflow_run:
+    workflows: ["pages-build-deployment"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+permissions: {}
+jobs:
+  notify:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify key and submit URL
+        env:
+          KEY: e325d5f1a5454034b93098b3ffd5b239
+          HOST: deadlinkhunter.github.io
+        run: |
+          set -euo pipefail
+          test "$(curl -fsSL --retry 3 "https://$HOST/$KEY.txt")" = "$KEY"
+          curl --fail-with-body --show-error --silent --get 'https://api.indexnow.org/indexnow' \
+            --data-urlencode "url=https://$HOST/" \
+            --data-urlencode "key=$KEY" \
+            --data-urlencode "keyLocation=https://$HOST/$KEY.txt" \
+            --write-out '\nHTTP %{http_code}\n'
