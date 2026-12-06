@@ -24,7 +24,7 @@ header.scrolled{background:rgba(5,13,26,.78);backdrop-filter:blur(16px);-webkit-
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.03em;white-space:nowrap;font-size:18px}
 .brand img{border-radius:10px}
 .brand span{color:var(--mint);margin-left:-6px}
-nav{margin-left:auto;display:flex;gap:26px;font-size:14px;font-weight:500;color:var(--muted)}
+nav{margin-left:auto;display:flex;gap:22px;font-size:14px;font-weight:500;color:var(--muted)}
 nav a{position:relative;transition:.2s}
 nav a:hover{color:var(--text)}
 nav a:after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;background:var(--mint);transition:.25s}
@@ -218,3 +218,20 @@ footer.wrap:before{content:"";display:block;height:1px;background:var(--line);ma
 #privacy p{max-width:80ch;font-size:14.5px}
 #privacy a{text-decoration:underline}#privacy a:hover{color:var(--mint)}
 @media(max-width:640px){#dlh-consent{padding:18px}#dlh-consent .consent-actions>button{flex:1}}
+
+/* FAQ */
+.faq{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start}
+.faq-intro{position:sticky;top:104px}
+.faq-intro h2{max-width:440px}
+.faq-intro h3{margin-top:30px}
+.faq-list{display:grid;gap:12px}
+.faq-list details{background:var(--panel);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:16px;transition:border-color .2s,transform .2s}
+.faq-list details:hover,.faq-list details[open]{border-color:rgba(57,229,198,.5)}
+.faq-list summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:20px 22px;font-weight:700}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary:after{content:"+";margin-left:auto;color:var(--mint);font-size:24px;line-height:1;transition:transform .2s}
+.faq-list details[open] summary:after{content:"\2212"}
+.faq-list summary b{color:var(--mint);font:700 12px var(--mono)}
+.faq-list summary:focus-visible{outline:2px solid var(--mint);outline-offset:3px;border-radius:16px}
+.faq-list details p{margin:0 22px 22px;padding-top:16px;border-top:1px solid var(--line);font-size:14.5px}
+@media(max-width:860px){.faq{grid-template-columns:1fr;gap:28px}.faq-intro{position:static}}
